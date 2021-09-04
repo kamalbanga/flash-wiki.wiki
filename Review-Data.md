@@ -7,12 +7,14 @@ reviews/uid/date
 In the app, we store revision attempts data into a Hive box `revisionBox`. It has a key of deckId with a value of its cards' attempts. The data object is of type class `CardRev` (could be named `DeckRevAttempts`). It's a map of card index integer to list of `(attempt, secondsSince)`.
 
 We need to back this data up to Google Cloud Storage. Use cases are following:
+### Use Cases
  1. **Data Analysis & Prediction Model building**: we need user-card-wise aggregation
  2. **User data cross-device sync**: user-wise aggregation
 
 Firebase Storage charges $0.05/10k for upload operations. Many uploads and downloads degrades user experience too.
 
 Formats of storing data:
+### Formats
  1. _date/user/deck->cardMap_: data is stored in nested files; 20201101/uid/deckId -> {1: [atts], 2: [atts]}
     Here, downloads/uploads are many; realtime data stream is doable. This format can be confusing: whether to aggregate all previous card 
     attempts or just for that date? In case of no aggregation, it needs to be done on backend. If aggregation is done on client-side, then we are storing repetitive data and all data for previous dates is redundant and realtime data stream is again not expensive. If we delete all the previous data, then this format is useless.
