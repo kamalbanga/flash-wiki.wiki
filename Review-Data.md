@@ -11,7 +11,7 @@ We need to back this data up to Google Cloud Storage. Use cases are following:
  1. **Data Analysis & Prediction Model building**: we need user-card-wise aggregation
  2. **User data cross-device sync**: user-wise aggregation
 
-Firebase Storage charges $0.05/10k for upload operations. Many uploads and downloads degrades user experience too.
+Firebase Storage [charges $0.05/10k](https://firebase.google.com/pricing) for upload operations. Many uploads and downloads degrades user experience too.
 
 Formats of storing data:
 ### Formats
