@@ -22,3 +22,5 @@ What could be the cap on this number? 3-4 seems fine: MAX_REVIEWS_PER_DAY. This 
 10. MAX_CARDS_PER_SESSION - (MAX_FORGOTTEN_CARDS + MAX_NEW_CARDS): cards that the user remembered.
 
 11. To start with for simplicity, we can just keep scheduled reminders. In that case, only logic needed is card selection. Once that works, work can be done on other parts of the app to keep momentum; post that we can get back to non-scheduled reminders.
+
+12. To make the habit easy to form, starting few days should be easy and light.
